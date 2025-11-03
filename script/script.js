@@ -3,19 +3,19 @@ let tiles = []
 
 
 const initilizeGame = () => {
-    tiles = [...Array(15).keys()].map(i => i + 1)
+   tiles = [...Array(15).keys()].map(i => i + 1)
     tiles.push(null)
-    // shuffle()
     renderTile()
 }
 
 const renderTile = () => {
-    puzzle.innerHTML = ''
-    tiles.forEach((tile, i) => {
-        const tileElement = document.createElement('div')
-        tileElement.classList = tile ? 'tile' : 'tile empty'
-        tileElement.addEventListener('click', () => moveTile(i))
-        puzzle.appendChild(tileElement)
+        puzzle.innerHTML = ''
+   tiles.forEach((tile, i) => {
+        const tilesElement = document.createElement('div')
+        tilesElement.classList = tile ? 'tile' : 'tile empty'
+        tilesElement.textContent = tile
+        tilesElement.addEventListener('click', () => moveTile(i))
+        puzzle.appendChild(tilesElement)
     })
 }
 const moveTile = (index) => {
@@ -24,7 +24,7 @@ const moveTile = (index) => {
     if (validMoves.includes(index) && !(emptyIndex % 4 === 0 && index % 4 === 3) && !(emptyIndex % 4 === 3 && index % 4 === 0)) {
         tiles[emptyIndex] = tiles[index]
         tiles[index] = null
-        renderTiles()
+        renderTile()
     }
 }
 initilizeGame()
