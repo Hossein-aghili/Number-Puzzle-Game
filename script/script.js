@@ -8,3 +8,13 @@ const initilizeGame = () => {
     // shuffle()
     randomTile()
 }
+
+const randomTile = () => {
+    puzzle.innerHTML = ''
+    tiles.forEach((tile, i) => {
+        const tileElement = document.createElement('div')
+        tileElement.classList = tile ? 'tile' : 'tile empty'
+        tileElement.addEventListener('click', () => moveTile(i))
+        puzzle.appendChild(tileElement)
+    })
+}
